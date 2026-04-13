@@ -1,0 +1,54 @@
+﻿@model PeopleViewModel
+
+<div class="row align-top">
+    <div class="col-md-6 offset-md-3">
+        @if (Model.Message != null && Model.Message != "")
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @Model.Message
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-3 offset-md-3">
+        <a href="/home/showaddpeople" class="btn btn-outline-success btn-lg w-100" id="delete">Add People</a>
+    </div>
+</div>
+<br />
+
+<div class="row align-items-center">
+    <div class="col-md-6 offset-md-3">
+        <form method="post" action="/home/DeletePeople" >
+            <table class="table table-bordered table-hover table-striped">
+                <thead>
+                    <tr>
+                        <th class="text-center"><button class="btn btn-outline-light btn-danger">Delete Selected</button></th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Age</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.People)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <div class="form-check d-flex justify-content-center">
+                                    <input type="checkbox" class="form-check-input" name="ids[]" value="@p.Id" style="transform: scale(1.5);" />
+                                </div>
+                            </td>
+                            <td>@p.FirstName</td>
+                            <td>@p.LastName</td>
+                            <td>@p.Age</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </form>
+    </div>
+</div>
